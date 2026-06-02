@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σταφίδα | Μουσικό Μεζεδοπωλείο - Κερατσίνι</title>
+    <!-- Tailwind CSS με ενεργοποιημένο το class-based dark mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .parallax-bg { will-change: transform; }
+        
+        /* Smooth μετάβαση κατά την αλλαγή theme */
+        body, nav, footer, div, span, h1, h2, p, a {
+            transition: background-color 0.5s ease, border-color 0.5s ease, text-color 0.5s ease, color 0.5s ease;
+        }
+    </style>
+</head>
+<!-- Light mode by default με stone-800 text, dark mode ενεργοποιείται με κλάση στο html -->
+<body class="bg-[#fcfbfa] text-stone-800 dark:bg-[#141210] dark:text-stone-200 overflow-x-hidden antialiased">
+
+    <!-- Theme Switcher Floating Button -->
+    <button id="theme-toggle" class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-stone-900 text-stone-100 dark:bg-stone-100 dark:text-stone-900 shadow-2xl hover:scale-110 transition duration-300 border border-stone-800/10 dark:border-stone-200/10 flex items-center justify-center">
+        <!-- Ήλιος (Φαίνεται στο Dark) -->
+        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 14.121l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zm-.707-11.314a1 1 0 011.414 0l.707.707a1 1 0 11-1.414 1.414l-.707-.707a1 1 0 010-1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+        <!-- Φεγγάρι (Φαίνεται στο Light) -->
+        <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#fcfbfa]/85 dark:bg-[#141210]/85 backdrop-blur-md border-b border-stone-200 dark:border-stone-800/60 py-3 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" class="block h-12 md:h-16">
+            <img src="ASSETS/stafidalogo.jpg" alt="Σταφίδα Λογότυπο" class="h-full w-auto object-contain rounded-md">
+        </a>
+        <div class="space-x-8 hidden md:flex items-center">
+            <a href="#about" class="text-stone-700 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-500 transition font-medium tracking-wide text-sm">Το Μαγαζί</a>
+            <a href="#menu-gallery" class="text-stone-700 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-500 transition font-medium tracking-wide text-sm">Γεύσεις</a>
+            <a href="#live" class="text-stone-700 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-500 transition font-medium tracking-wide text-sm">Ζωντανή Μουσική</a>
+            <a href="tel:+306972978734" class="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-5 py-2.5 rounded-full transition shadow-md shadow-amber-600/10 text-sm">
+                Κράτηση 📞
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section με Parallax Effect -->
+    <section class="h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+        <div class="absolute inset-0 parallax-bg bg-[url('ASSETS/stafidainterior.jpg')] bg-cover bg-center scale-110"></div>
+        <!-- Διπλό gradient overlay για να δένει σωστά και σε light και σε dark φόντο -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#fcfbfa] via-[#fcfbfa]/40 to-transparent dark:from-[#141210] dark:via-[#141210]/60 dark:to-[#141210]/40 z-10"></div>
+        
+        <div class="relative z-20 hero-content opacity-0 max-w-3xl px-4">
+            <span class="inline-block text-amber-600 dark:text-amber-500 tracking-widest uppercase text-xs font-semibold bg-amber-500/10 px-4 py-1.5 rounded-full border border-amber-500/20 mb-4">
+                Μουσικό Μεζεδοπωλείο στο Κερατσίνι
+            </span>
+            <h1 class="text-6xl md:text-9xl font-serif font-bold my-4 text-stone-900 dark:text-stone-100 tracking-wide">Σταφίδα</h1>
+            <p class="text-lg md:text-2xl text-stone-800 dark:text-stone-300 font-light max-w-xl mx-auto mb-10 leading-relaxed">
+                Εκεί που οι εκλεκτοί μεζέδες συναντούν το καλό λαϊκό και ρεμπέτικο τραγούδι.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#menu-gallery" class="w-full sm:w-auto bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-8 py-4 rounded-full text-lg transition duration-300 shadow-lg shadow-amber-600/20">
+                    Δείτε τις Γεύσεις μας
+                </a>
+                <a href="https://maps.app.goo.gl/1WfqdJwv2MZ2eTtg7" target="_blank" class="w-full sm:w-auto border border-stone-400 dark:border-stone-600 hover:border-amber-600 dark:hover:border-amber-500 text-stone-800 dark:text-stone-200 px-8 py-4 rounded-full text-lg transition duration-300 backdrop-blur-sm">
+                    Οδηγίες Χάρτη 📍
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 md:px-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal-text opacity-0">
+            <span class="text-amber-600 dark:text-amber-500 uppercase tracking-wider text-xs font-bold">Καλώς ορίσατε</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold text-stone-900 dark:text-stone-100 mt-2 mb-6 leading-tight">Η παρέα, το κρασί και η παράδοση</h2>
+            <p class="text-stone-600 dark:text-stone-400 leading-relaxed mb-6 text-lg">
+                Στη Σταφίδα δημιουργήσαμε έναν χώρο γεμάτο ζεστασιά, μεράκι και αυθεντική φιλοξενία. Εδώ, κάθε τραπέζι γίνεται μια μεγάλη παρέα.
+            </p>
+            <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-lg">
+                Συνδυάζουμε παραδοσιακές συνταγές, φρέσκα υλικά και επιλεγμένα αποστάγματα, με τις ομορφότερες πενιές της πόλης, προσφέροντας μια ολοκληρωμένη εμπειρία διασκέδασης.
+            </p>
+        </div>
+        <div class="relative reveal-image opacity-0 justify-self-center md:justify-self-end w-full max-w-md md:max-w-none">
+            <div class="absolute -inset-4 bg-amber-500/5 rounded-2xl blur-2xl"></div>
+            <div class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/80 shadow-xl dark:shadow-2xl">
+                <img src="ASSETS/stafidacompany.jpg" alt="Παρέα στη Σταφίδα" class="w-full h-auto object-cover max-h-[500px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Gallery Section -->
+    <section id="menu-gallery" class="py-32 bg-stone-100/50 dark:bg-stone-900/30 border-y border-stone-200 dark:border-stone-900/50 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-20 section-title opacity-0">
+                <span class="text-amber-600 dark:text-amber-500 uppercase tracking-wider text-xs font-bold">Γευστική Εμπειρία</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-stone-900 dark:text-stone-100 mt-2">Εκλεκτόι μεζέδες & ποτά</h2>
+                <p class="text-stone-600 dark:text-stone-400 mt-4 max-w-xl mx-auto text-base">
+                    Μια μικρή γεύση από τα πιάτα και τα εδέσματα που ετοιμάζουμε καθημερινά για εσάς στην κουζίνα μας.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 food-gallery">
+                <div class="gallery-item opacity-0 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/60 bg-white dark:bg-stone-950 aspect-[4/3] shadow-md dark:shadow-xl group">
+                    <img src="ASSETS/stafidafood2.jpg" alt="Εκλεκτός Μεζές" class="w-full h-full object-cover group-hover:scale-108 transition duration-700 ease-out">
+                </div>
+                <div class="gallery-item opacity-0 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/60 bg-white dark:bg-stone-950 aspect-[4/3] shadow-md dark:shadow-xl group">
+                    <img src="ASSETS/stafidafood3.jpg" alt="Εκλεκτός Μεζές" class="w-full h-full object-cover group-hover:scale-108 transition duration-700 ease-out">
+                </div>
+                <div class="gallery-item opacity-0 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/60 bg-white dark:bg-stone-950 aspect-[4/3] shadow-md dark:shadow-xl group">
+                    <img src="ASSETS/stafidafood4.jpg" alt="Εκλεκτός Μεζές" class="w-full h-full object-cover group-hover:scale-108 transition duration-700 ease-out">
+                </div>
+                <div class="gallery-item opacity-0 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/60 bg-white dark:bg-stone-950 aspect-[4/3] shadow-md dark:shadow-xl group">
+                    <img src="ASSETS/stafidafood5.jpg" alt="Εκλεκτός Μεζές" class="w-full h-full object-cover group-hover:scale-108 transition duration-700 ease-out">
+                </div>
+                <div class="gallery-item opacity-0 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/60 bg-white dark:bg-stone-950 aspect-[4/3] shadow-md dark:shadow-xl group">
+                    <img src="ASSETS/stafidafood6.jpg" alt="Εκλεκτός Μεζές" class="w-full h-full object-cover group-hover:scale-108 transition duration-700 ease-out">
+                </div>
+                <div class="gallery-item opacity-0 overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/60 bg-white dark:bg-stone-950 aspect-[4/3] shadow-md dark:shadow-xl group">
+                    <img src="ASSETS/stafidafood7.jpg" alt="Εκλεκτός Μεζές" class="w-full h-full object-cover group-hover:scale-108 transition duration-700 ease-out">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Music Section -->
+    <section id="live" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-20 live-title opacity-0">
+            <span class="text-amber-600 dark:text-amber-500 uppercase tracking-wider text-xs font-bold">Η Διασκέδαση</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold text-stone-900 dark:text-stone-100 mt-2">Ζωντανή Μουσική</h2>
+            <p class="text-stone-600 dark:text-stone-400 mt-4 max-w-xl mx-auto text-base">Κάθε Παρασκευή, Σάββατο βράδυ και Κυριακή μεσημέρι, οι πενιές παίρνουν φωτιά.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/80 shadow-lg dark:shadow-2xl live-box-1 opacity-0 transform translate-y-12">
+                <img src="ASSETS/stafidaband.jpg" alt="Οι μουσικοί μας" class="w-full h-[400px] object-cover">
+            </div>
+            <div class="overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800/80 shadow-lg dark:shadow-2xl live-box-2 opacity-0 transform translate-y-24">
+                <img src="ASSETS/stafidaband2.jpg" alt="Μουσική κομπανία" class="w-full h-[400px] object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-stone-100 dark:bg-[#0f0e0d] border-t border-stone-200 dark:border-stone-900/80 py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 text-center md:text-left">
+            <div class="space-y-4">
+                <img src="ASSETS/stafidalogo.jpg" alt="Σταφίδα" class="h-16 w-auto mx-auto md:mx-0 object-contain rounded-md mb-2">
+                <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">
+                    Γρηγορίου Λαμπράκη 432,<br>Κερατσίνι, Τ.Κ. 187 58
+                </p>
+                <p class="text-stone-900 dark:text-stone-200 font-semibold pt-2">
+                    Τηλ. Κρατήσεων: <a href="tel:+306972978734" class="text-amber-600 dark:text-amber-500 hover:underline">6972978734</a>
+                </p>
+            </div>
+            <div class="space-y-4 md:pt-4">
+                <h4 class="text-stone-800 dark:text-stone-200 font-bold uppercase tracking-wider text-xs">Ωράριο Λειτουργίας</h4>
+                <ul class="text-stone-600 dark:text-stone-400 text-sm space-y-3">
+                    <li class="flex justify-between md:justify-start gap-4"><span class="text-stone-400 dark:text-stone-500">Παρασκευή:</span> <span>18:00 - 01:30 (Live)</span></li>
+                    <li class="flex justify-between md:justify-start gap-4"><span class="text-stone-400 dark:text-stone-500">Σάββατο:</span> <span>18:00 - 02:00 (Live)</span></li>
+                    <li class="flex justify-between md:justify-start gap-4"><span class="text-stone-400 dark:text-stone-500">Κυριακή:</span> <span>12:00 - 19:00 (Live Μεσημέρι)</span></li>
+                </ul>
+            </div>
+            <!-- Google Map Container -->
+            <div class="w-full h-56 rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800/80 bg-white dark:bg-stone-950 shadow-md dark:shadow-xl relative">
+                <!-- Το map αποκτά φίλτρο dark μόνο όταν το html έχει κλάση .dark (μέσω της κλάσης dark:invert-[0.9]) -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.0!2d23.62421510763034!3d37.97481495880109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1bb34da26a495%3A0x89a55b1115f262b7!2zzqPPhM6xz4bOr860zrEgzpzOv8-Fz4POuc66z4wgzpzOtc62zrXOtM6_z4DPic67zrXOr86_!5e0!3m2!1sen!2sgr!4v1779791234511!5m2!1sen!2sgr" 
+                    class="w-full h-full border-0 dark:invert-[0.9] dark:hue-rotate-180 opacity-90 transition duration-300" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+       <div class="text-center text-stone-500 dark:text-stone-600 text-xs mt-16 pt-8 border-t border-stone-200 dark:border-stone-900/40">
+    &copy; 2026 Σταφίδα Μουσικό Μεζεδοπωλείο. All rights reserved. Designed by 
+    <a href="https://www.instagram.com/anastasios.mazanis/" target="_blank" rel="noopener noreferrer" class="text-stone-600 dark:text-stone-500 hover:text-amber-600 dark:hover:text-amber-500 transition-colors duration-300 font-medium">
+        Anastasios Mazanis
+    </a>
+</div>
+    </footer>
+
+    <!-- JS & Advanced GSAP Scripts -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- DARK MODE LOGIC (Local Storage & Toggle Click) ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Έλεγχος αν υπήρχε παλαιότερη προτίμηση
+        if (localStorage.getItem('color-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+            darkIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+            lightIcon.classList.add('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+            }
+        });
+
+        // --- 1. HERO TEXT ENTRANCE ---
+        window.addEventListener('load', () => {
+            gsap.to('.hero-content', { opacity: 1, y: 0, duration: 1.4, ease: 'power4.out' });
+        });
+
+        // --- 2. TRUE SCROLL PARALLAX EFFECT ---
+        gsap.to('.parallax-bg', {
+            yPercent: 20,
+            ease: 'none',
+            scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom top', scrub: true }
+        });
+
+        // --- 3. ADVANCED REVEAL: ABOUT SECTION ---
+        gsap.to('.reveal-text', {
+            scrollTrigger: { trigger: '#about', start: 'top 80%', toggleActions: 'play none none reverse' },
+            opacity: 1, x: 0, duration: 1, ease: 'power3.out'
+        });
+        gsap.to('.reveal-image', {
+            scrollTrigger: { trigger: '#about', start: 'top 75%' },
+            opacity: 1, y: 0, duration: 1.2, ease: 'power2.out'
+        });
+
+        // --- 4. STAGGERED BLUR REVEAL: FOOD GALLERY ---
+        gsap.to('.section-title', {
+            scrollTrigger: { trigger: '#menu-gallery', start: 'top 80%' },
+            opacity: 1, duration: 1
+        });
+        gsap.to('.gallery-item', {
+            scrollTrigger: { trigger: '.food-gallery', start: 'top 75%' },
+            opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: 'power3.out'
+        });
+
+       // --- 5. SMOOTH INTERMEDIATE SCROLL: LIVE MUSIC BOXES ---
+        gsap.to('.live-title', {
+            scrollTrigger: { trigger: '#live', start: 'top 80%' },
+            opacity: 1, duration: 1
+        });
+
+        // Εμφάνιση της πρώτης φωτογραφίας με το που μπαίνει το section στο 75% της οθόνης
+        gsap.to('.live-box-1', {
+            scrollTrigger: {
+                trigger: '#live',
+                start: 'top 75%',
+                toggleActions: 'play none none reverse' // Παίζει αμέσως μόλις φτάσει εκεί
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        // Εμφάνιση της δεύτερης φωτογραφίας ελάχιστα πιο μετά (με stagger/delay) για cinematic εφέ
+        gsap.to('.live-box-2', {
+            scrollTrigger: {
+                trigger: '#live',
+                start: 'top 75%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 0.2, // Μικρή καθυστέρηση για να μην βγαίνουν εντελώς μαζί
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>
